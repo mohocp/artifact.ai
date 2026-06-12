@@ -29,6 +29,24 @@ Prints the live `siteUrl` (`https://<slug>.dataecho.ai/`).
 claim info to `~/.artifact/claims/<slug>.json` — ALWAYS show the user the `claimUrl`
 so they can keep the site permanently.
 
+## Single files need NO wrapper page
+
+Publish a bare file (PDF, docx, image, video, …) as-is: `scripts/publish.sh ./report.docx`.
+The platform auto-generates the root page — a rich viewer for images/PDF/video/audio, a
+download page for everything else, and a directory listing for multi-file sites without an
+`index.html`. Do NOT build an HTML download page around a file. Direct paths always work
+too: `https://<slug>.dataecho.ai/report.docx`.
+
+## Updating & slugs
+
+- Each publish is a **complete snapshot**: files you omit are removed from the site. There
+  is no "add to existing" — re-send the full file set with `--slug` to update.
+- HTML changes are visible immediately; cached copies of assets (css/js/images) can persist
+  for a few minutes to hours (CDN/browser cache), so don't conclude an update failed from one
+  quick re-fetch — and fingerprint asset filenames if you need instant asset rollover.
+- Reuse slugs (`--slug`) instead of minting a new site per iteration. Anonymous sites cannot
+  be deleted (owner-only) — abandoned ones simply expire after 24h.
+
 ## API key (permanent sites, Drives)
 
 ```bash

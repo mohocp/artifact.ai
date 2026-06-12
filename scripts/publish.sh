@@ -154,6 +154,9 @@ def main():
     fin = req("POST", up["finalizeUrl"], fin_body, key, o["client"])
 
     print(f"\n✓ live: {fin['siteUrl']}")
+    if o["slug"]:
+        print("note: each publish replaces the whole site (removed files are gone).")
+        print("      HTML updates show immediately; cached assets may lag (CDN/browser).")
     if created.get("anonymous"):
         claims = pathlib.Path.home() / ".artifact" / "claims"
         claims.mkdir(parents=True, exist_ok=True)
