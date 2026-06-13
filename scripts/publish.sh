@@ -153,6 +153,31 @@ def main():
         fin_body["claimToken"] = body["claimToken"]
     fin = req("POST", up["finalizeUrl"], fin_body, key, o["client"])
 
+    # Container app: poll the build until live/failed.
+    if created.get("kind") == "app" or fin.get("kind") == "app":
+        import time
+        slug = created["slug"]
+        print(f"\nbuilding container app {slug} (Dockerfile detected)…")
+        deadline = time.time() + 600
+        last = None
+        while time.time() < deadline:
+            st = req("GET", f"{BASE}/api/v1/publish/{slug}/app?logs=0", key=key)
+            s = (st.get("app") or {}).get("status")
+            if s != last:
+                print(f"  status: {s}")
+                last = s
+            if s == "live":
+                print(f"\n✓ app live: {fin['siteUrl']}")
+                break
+            if s == "failed":
+                print(f"\n✗ build failed: {(st.get('app') or {}).get('error')}")
+                print(f"  build logs: {BASE}/api/v1/publish/{slug}/app  (or the dashboard)")
+                sys.exit(1)
+            time.sleep(3)
+        else:
+            print(f"  still building — check later: {BASE}/api/v1/publish/{slug}/app")
+        return
+
     print(f"\n✓ live: {fin['siteUrl']}")
     if o["slug"]:
         print("note: each publish replaces the whole site (removed files are gone).")

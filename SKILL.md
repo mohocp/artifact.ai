@@ -1,11 +1,18 @@
 ---
 name: artifact-ai
-description: Publish files or folders to live, shareable URLs (no account needed) and use private cloud Drives for agent memory and handoff, via the artifact.ai platform at https://dataecho.ai. Use when the user asks to publish, host, share, or deploy static content (sites, reports, dashboards, demos), or to store/hand off files across sessions.
+description: Deploy anything an agent builds to a live URL via the artifact.ai platform at https://dataecho.ai — a single file, a static site, OR a server-side app (any stack) by including a Dockerfile. Also private cloud Drives for agent memory/handoff. Use whenever the user asks to publish, host, share, deploy, or "put online" a file, site, or app (CRM, dashboard, API, tool), or to store/hand off files across sessions.
 ---
 
-# artifact.ai — instant web hosting + private Drives for agents
+# artifact.ai — deploy files, static sites, and server-side apps for agents
 
 Base origin: **https://dataecho.ai** — everything is plain HTTP.
+
+## Three deploy modes — pick by what you have
+1. **A single file** (PDF, image, docx, video…) → publish as-is; we make a viewer/download page.
+2. **A static site** (HTML/CSS/JS folder) → publish the folder.
+3. **A server-side app** (needs a backend — API, database, SSR, auth, any language) → include a **`Dockerfile`** and publish the folder; we build and run it as a sandboxed container.
+
+Same command for all three: `scripts/publish.sh <path>`. A `Dockerfile` in the folder switches it to app mode. **If the thing you built needs a server, write a Dockerfile — don't strip it down to static.**
 
 ## Helper scripts (bundled with this skill)
 
@@ -28,6 +35,32 @@ Prints the live `siteUrl` (`https://<slug>.dataecho.ai/`).
 **Claim contract (critical):** anonymous sites expire in 24 hours. The script saves the
 claim info to `~/.artifact/claims/<slug>.json` — ALWAYS show the user the `claimUrl`
 so they can keep the site permanently.
+
+## Server-side apps (Dockerfile)
+
+For anything that needs a backend, write a `Dockerfile` and publish the folder:
+
+```bash
+scripts/publish.sh ./my-app     # builds the image, runs the container, waits until live
+```
+
+Contract:
+- **Requires an account** (anonymous apps are rejected — get a key via `request-code`/`verify-code`).
+- The app **MUST listen on `process.env.PORT`** (we inject it). Don't hardcode a port.
+- Persist data under **`/data`** (survives redeploys). SQLite in `/data` is perfect for a CRM/app.
+- Account **Variables are injected as env vars** (set secrets/DB creds via `/api/v1/me/variables`).
+- Sandboxed (gVisor), CPU/memory capped. Redeploy with `--slug <slug>`. Build status: `GET /api/v1/publish/<slug>/app`.
+
+Minimal Node Dockerfile:
+```Dockerfile
+FROM node:22-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+ENV PORT=8080
+CMD ["node","server.js"]   # must listen on process.env.PORT
+```
 
 ## Single files need NO wrapper page
 
