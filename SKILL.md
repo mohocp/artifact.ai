@@ -20,8 +20,15 @@ Same command for all three: `scripts/publish.sh <path>`. A `Dockerfile` in the f
 If they're missing, install fresh copies into the current project:
 
 ```bash
+# macOS / Linux (bash + python3)
 curl -fsSL https://dataecho.ai/install.sh | bash
 ```
+```powershell
+# Windows (PowerShell — no bash/python needed) → scripts\publish.ps1
+irm https://dataecho.ai/install.ps1 | iex
+```
+No runtime at all? Every step is a plain REST call (see https://dataecho.ai/llms-full.txt) —
+on Windows, PowerShell's `Invoke-RestMethod` + `Get-FileHash -Algorithm SHA256` do the whole handshake.
 
 ## Publish a site
 
@@ -29,12 +36,19 @@ curl -fsSL https://dataecho.ai/install.sh | bash
 scripts/publish.sh ./my-site                 # new site (anonymous if no key)
 scripts/publish.sh ./my-site --slug <slug>   # update an existing site
 ```
+(Windows: `scripts\publish.ps1 .\my-site`)
 
 Prints the live `siteUrl` (`https://<slug>.dataecho.ai/`).
 
 **Claim contract (critical):** anonymous sites expire in 24 hours. The script saves the
-claim info to `~/.artifact/claims/<slug>.json` — ALWAYS show the user the `claimUrl`
-so they can keep the site permanently.
+claim info to `~/.artifact/claims/<slug>.json` — ALWAYS show the user the `claimUrl`.
+When the user signs in mid-session (you have an API key), make the SAME url permanent:
+```bash
+scripts/publish.sh claim <slug>      # Windows: scripts\publish.ps1 claim <slug>
+# REST: POST /api/v1/publish/<slug>/claim {"claimToken":"…"}  with Authorization: Bearer
+```
+Do NOT claim via `PUT /api/v1/publish/<slug>` — that updates content and does NOT transfer
+ownership (the site stays anonymous and still expires). Claiming is its own endpoint.
 
 ## Server-side apps (Dockerfile)
 
@@ -88,6 +102,10 @@ curl -sS -X POST https://dataecho.ai/api/auth/agent/request-code -H 'content-typ
 curl -sS -X POST https://dataecho.ai/api/auth/agent/verify-code -H 'content-type: application/json' -d '{"email":"user@example.com","code":"<CODE>"}'
 echo '<API_KEY>' > ~/.artifact/credentials && chmod 600 ~/.artifact/credentials
 ```
+
+The verify-code response returns `apiKey` **once** — capture it and write it to the credentials
+file immediately; do not print/echo or truncate it in your output (that loses the key and burns
+the one-time code). If lost, just request a fresh code and verify again.
 
 ## Drives (private, versioned cloud folders)
 

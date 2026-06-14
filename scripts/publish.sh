@@ -3,6 +3,7 @@
 #
 # usage:
 #   publish.sh <dir-or-file> [options]
+#   publish.sh claim <slug> [--token TOKEN]   # make a prior anonymous site permanent
 # options:
 #   --slug SLUG        update an existing site instead of creating a new one
 #   --api-key KEY      bearer key (else $ARTIFACT_API_KEY, else ~/.artifact/credentials)
@@ -13,6 +14,8 @@
 #
 # Anonymous publishes (no key) expire in 24h; the claimToken/claimUrl are
 # printed AND saved to ~/.artifact/claims/<slug>.json — surface the claimUrl!
+# After the user signs in (you have an API key), run:  publish.sh claim <slug>
+# to transfer that anonymous site to their account and drop the 24h expiry.
 set -euo pipefail
 export ARTIFACT_BASE_URL="${ARTIFACT_BASE_URL:-https://dataecho.ai}"
 exec python3 - "$@" <<'PYEOF'
@@ -108,7 +111,32 @@ def put_file(url, headers, path):
     except urllib.error.HTTPError as e:
         fail(f"upload of {path} failed → {e.code}: {e.read().decode()[:200]}")
 
+def cmd_claim(argv):
+    # publish.sh claim <slug> [--token TOKEN] [--api-key KEY]
+    slug = token = api_key = None
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--token": i += 1; token = argv[i]
+        elif a == "--api-key": i += 1; api_key = argv[i]
+        elif not slug: slug = a
+        i += 1
+    if not slug: fail("usage: publish.sh claim <slug> [--token TOKEN]")
+    key = resolve_key(api_key)
+    if not key: fail("claim needs an API key — sign in first (request-code/verify-code) and save it to ~/.artifact/credentials")
+    if not token:
+        cf = pathlib.Path.home() / ".artifact" / "claims" / f"{slug}.json"
+        if cf.is_file(): token = json.loads(cf.read_text()).get("claimToken")
+    if not token: fail(f"no claimToken for {slug}: pass --token, or have ~/.artifact/claims/{slug}.json")
+    req("POST", f"{BASE}/api/v1/publish/{slug}/claim", {"claimToken": token}, key)
+    print(f"✓ claimed: https://{slug}.{BASE.split('//')[-1]}/ is now permanent under your account")
+    cf = pathlib.Path.home() / ".artifact" / "claims" / f"{slug}.json"
+    try: cf.unlink()
+    except Exception: pass
+
 def main():
+    if sys.argv[1:2] == ["claim"]:
+        return cmd_claim(sys.argv[2:])
     o = parse_args(sys.argv[1:])
     key = resolve_key(o["api_key"])
     files = collect(o["target"])
