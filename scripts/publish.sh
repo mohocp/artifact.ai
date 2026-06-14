@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# artifact.ai publish helper — the three-call handshake (create → upload → finalize).
+# DataEcho publish helper — the three-call handshake (create → upload → finalize).
 #
 # usage:
 #   publish.sh <dir-or-file> [options]
@@ -83,7 +83,7 @@ def collect(target):
 def req(method, url, body=None, key=None, client=None, content=None):
     data = None
     # Cloudflare blocks the default Python-urllib user agent — always identify.
-    headers = {"User-Agent": "artifact-skill/1.1 publish.sh"}
+    headers = {"User-Agent": "dataecho-skill/1.1 publish.sh"}
     if body is not None:
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
@@ -105,7 +105,7 @@ def put_file(url, headers, path):
     data = path.read_bytes()
     r = urllib.request.Request(url, data=data, method="PUT",
                                headers={"Content-Type": headers.get("Content-Type", "application/octet-stream"),
-                                        "User-Agent": "artifact-skill/1.1 publish.sh"})
+                                        "User-Agent": "dataecho-skill/1.1 publish.sh"})
     try:
         urllib.request.urlopen(r).read()
     except urllib.error.HTTPError as e:

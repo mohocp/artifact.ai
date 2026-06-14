@@ -1,13 +1,13 @@
-# artifact.ai — agent skill
+# DataEcho — agent skill
 
-Agent skill for the **artifact.ai** platform at [dataecho.ai](https://dataecho.ai):
+Agent skill for the **DataEcho** platform at [dataecho.ai](https://dataecho.ai):
 instant web hosting (publish any file or folder to a live URL in seconds, no account
 needed) plus private, versioned cloud Drives for agent memory, context, and handoff.
 
 ## Install
 
 ```bash
-npx skills add mohocp/artifact.ai --skill artifact-ai -g
+npx skills add mohocp/dataecho --skill dataecho -g
 ```
 
 (drop `-g` for a project-local install)

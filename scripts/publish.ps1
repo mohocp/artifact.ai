@@ -1,11 +1,11 @@
 #requires -version 5.1
-# artifact.ai publish helper for Windows PowerShell. Mirrors publish.sh.
+# DataEcho publish helper for Windows PowerShell. Mirrors publish.sh.
 #   .\publish.ps1 <dir-or-file> [-Slug s] [-ApiKey k] [-Title t] [-Desc d] [-Spa] [-Ttl n]
 #   .\publish.ps1 claim <slug> [-Token TOKEN]
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $BASE = if ($env:ARTIFACT_BASE_URL) { $env:ARTIFACT_BASE_URL.TrimEnd('/') } else { "https://dataecho.ai" }
-$UA = "artifact-skill/1.2 publish.ps1"
+$UA = "dataecho-skill/1.2 publish.ps1"
 
 function Fail($m) { Write-Error "publish.ps1: $m"; exit 1 }
 

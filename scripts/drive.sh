@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# artifact.ai drive helper — private, versioned cloud folders for agents.
+# DataEcho drive helper — private, versioned cloud folders for agents.
 #
 # usage:
 #   drive.sh default
@@ -42,7 +42,7 @@ def req(method, path, body=None, headers=None, raw=False, data=None):
     url = path if path.startswith("http") else BASE + path
     h = dict(headers or {})
     # Cloudflare blocks the default Python-urllib user agent — always identify.
-    h.setdefault("User-Agent", "artifact-skill/1.1 drive.sh")
+    h.setdefault("User-Agent", "dataecho-skill/1.1 drive.sh")
     payload = data
     if body is not None:
         payload = json.dumps(body).encode(); h["Content-Type"] = "application/json"

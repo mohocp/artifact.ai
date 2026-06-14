@@ -1,9 +1,9 @@
 ---
-name: artifact-ai
-description: Deploy anything an agent builds to a live URL via the artifact.ai platform at https://dataecho.ai — a single file, a static site, OR a server-side app (any stack) by including a Dockerfile. Also private cloud Drives for agent memory/handoff. Use whenever the user asks to publish, host, share, deploy, or "put online" a file, site, or app (CRM, dashboard, API, tool), or to store/hand off files across sessions.
+name: dataecho
+description: Deploy anything an agent builds to a live URL via the DataEcho platform at https://dataecho.ai — a single file, a static site, OR a server-side app (any stack) by including a Dockerfile. Also private cloud Drives for agent memory/handoff. Use whenever the user asks to publish, host, share, deploy, or "put online" a file, site, or app (CRM, dashboard, API, tool), or to store/hand off files across sessions.
 ---
 
-# artifact.ai — deploy files, static sites, and server-side apps for agents
+# DataEcho — deploy files, static sites, and server-side apps for agents
 
 Base origin: **https://dataecho.ai** — everything is plain HTTP.
 
