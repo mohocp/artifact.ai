@@ -1,0 +1,14 @@
+{
+  "name": "dataecho",
+  "displayName": "DataEcho",
+  "version": "1.2.0",
+  "description": "Deploy anything an agent builds to a live URL (files, static sites, Dockerfile apps) and give agents persistent cross-session memory — via the DataEcho platform at dataecho.ai.",
+  "author": {
+    "name": "mohocp",
+    "url": "https://github.com/mohocp"
+  },
+  "homepage": "https://dataecho.ai",
+  "repository": "https://github.com/mohocp/dataecho",
+  "license": "MIT",
+  "keywords": ["deploy", "hosting", "publish", "agent-memory", "drives", "agent-skills"]
+}

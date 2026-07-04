@@ -1,0 +1,16 @@
+{
+  "name": "dataecho",
+  "owner": {
+    "name": "mohocp",
+    "url": "https://github.com/mohocp"
+  },
+  "plugins": [
+    {
+      "name": "dataecho",
+      "source": "./",
+      "description": "Deploy files, static sites, and Dockerfile apps to live URLs + persistent agent memory on private cloud Drives (dataecho.ai). Bundles the `dataecho` and `dataecho-memory` skills.",
+      "version": "1.2.0",
+      "author": { "name": "mohocp" }
+    }
+  ]
+}

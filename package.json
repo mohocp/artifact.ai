@@ -1,0 +1,27 @@
+{
+  "name": "dataecho",
+  "version": "1.2.0",
+  "description": "Agent skills for the DataEcho platform (dataecho.ai): deploy files, static sites, and Dockerfile apps to live URLs, plus persistent cross-session agent memory on private cloud Drives.",
+  "keywords": [
+    "agent-skill",
+    "agent-skills",
+    "skills",
+    "claude-skill",
+    "claude-code",
+    "agent-memory",
+    "deploy",
+    "hosting"
+  ],
+  "homepage": "https://dataecho.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohocp/dataecho.git"
+  },
+  "license": "MIT",
+  "author": "mohocp",
+  "files": [
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ]
+}
