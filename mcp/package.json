@@ -1,0 +1,36 @@
+{
+  "name": "@dataecho/mcp",
+  "version": "1.0.0",
+  "description": "MCP server for DataEcho (dataecho.ai): deploy files, static sites, and Dockerfile apps to live URLs, manage private cloud Drives, variables, and agent auth — 26 tools. Stdio bridge to the hosted server at https://dataecho.ai/mcp.",
+  "mcpName": "ai.dataecho/mcp",
+  "bin": {
+    "dataecho-mcp": "bin.js"
+  },
+  "files": [
+    "bin.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "deploy",
+    "hosting",
+    "agent-memory",
+    "dataecho"
+  ],
+  "homepage": "https://dataecho.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohocp/dataecho.git",
+    "directory": "mcp"
+  },
+  "license": "MIT",
+  "author": "mohocp",
+  "publishConfig": {
+    "access": "public"
+  }
+}

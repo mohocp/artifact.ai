@@ -1,0 +1,5 @@
+{
+  "name": "dataecho",
+  "version": "1.2.0",
+  "description": "Deploy anything an agent builds to a live URL via dataecho.ai — single files, static sites, or server-side apps with a Dockerfile — plus persistent agent memory via private cloud Drives."
+}
